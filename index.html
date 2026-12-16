@@ -400,7 +400,10 @@
         border-color: var(--accent);
       }
 
-      /* Education */
+      /* Experience & Education */
+      #experience {
+        background: var(--bg);
+      }
       #education {
         background: var(--surface);
       }
@@ -462,6 +465,29 @@
         font-style: italic;
         color: var(--muted);
         font-size: 0.95rem;
+      }
+      .timeline-description {
+        max-width: 680px;
+        margin-top: 1rem;
+        color: #a0a0c0;
+        line-height: 1.8;
+      }
+      .timeline-skills {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.8rem 1.5rem;
+        max-width: 680px;
+        margin-top: 1.2rem;
+        list-style: none;
+      }
+      .timeline-skills li {
+        color: #a0a0c0;
+        line-height: 1.6;
+      }
+      .timeline-skills strong {
+        color: var(--accent);
+        font-family: "DM Mono", monospace;
+        font-size: 0.78rem;
       }
 
       /* Projects */
@@ -776,6 +802,7 @@
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -962,9 +989,56 @@
       </div>
     </section>
 
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-label">03 / Experience</div>
+      <h2 class="section-title">Professional Journey</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot active"></div>
+          <div class="timeline-period">April 23, 2026 — July 24, 2026</div>
+          <div class="timeline-degree">.NET Developer Intern</div>
+          <div class="timeline-school">Giga Infosoft</div>
+          <p class="timeline-description">
+            Completed a .NET Development Internship at Giga Infosoft, gaining
+            hands-on experience in C# and ASP.NET Core application development.
+            The internship strengthened my understanding of .NET technologies,
+            backend development, database integration, and real-world software
+            engineering practices.
+          </p>
+          <ul class="timeline-skills">
+            <li>
+              <strong>C#:</strong> OOP, collections, LINQ, exception handling,
+              and asynchronous programming
+            </li>
+            <li>
+              <strong>ASP.NET Core:</strong> Web API and backend application
+              development
+            </li>
+            <li>
+              <strong>Entity Framework Core:</strong> Database operations,
+              relationships, and migrations
+            </li>
+            <li>
+              <strong>SQL Server:</strong> Database design, queries, and data
+              management
+            </li>
+            <li>
+              <strong>RESTful APIs:</strong> API development, integration, and
+              HTTP methods
+            </li>
+            <li>
+              <strong>Git &amp; GitHub:</strong> Version control and source code
+              management
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- EDUCATION -->
     <section id="education">
-      <div class="section-label">03 / Education</div>
+      <div class="section-label">04 / Education</div>
       <h2 class="section-title">Academic Journey</h2>
       <div class="timeline">
         <div class="timeline-item">
@@ -1015,12 +1089,12 @@
 
     <!-- PROJECTS -->
     <section id="projects">
-      <div class="section-label">04 / Projects</div>
+      <div class="section-label">05 / Projects</div>
       <h2 class="section-title">What I've Built</h2>
       <div class="projects-grid">
         <div class="project-card reveal">
           <div class="project-num">project_01</div>
-          <div class="project-title">Second-Hand Market Platform</div>
+          <div class="project-title">Market Platform</div>
           <p class="project-desc">
             A full-stack marketplace where users can buy and sell secondhand
             goods. Features user authentication, product listings, search &
@@ -1032,13 +1106,44 @@
             <span class="stack-pill">Ms Sql</span>
             <span class="stack-pill">Html</span>
             <span class="stack-pill">JavaScript</span>
-            <span class="stack-pill">REST API</span>
           </div>
-          <div>
-            Experience Live demo:
-            <a href="https://pramodgelal1-001-site1.gtempurl.com/"
-              >click here</a
+          <div class="project-links">
+            <a
+              href="https://pramodgelal1-001-site1.gtempurl.com/"
+              class="project-link"
+              target="_blank"
+              rel="noopener noreferrer"
             >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M14 3h7v7" />
+                <path d="M10 14L21 3" />
+                <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
+              </svg>
+              Live Demo
+            </a>
+            <a
+              href="https://github.com/PramodGelal/FinalYearProject"
+              class="project-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                />
+              </svg>
+              GitHub Repository
+            </a>
           </div>
           <br />
         </div>
@@ -1091,7 +1196,7 @@
     <!-- CONTACT -->
     <section id="contact">
       <div class="contact-inner">
-        <div class="section-label" style="text-align: center">05 / Contact</div>
+        <div class="section-label" style="text-align: center">06 / Contact</div>
         <h2 class="section-title reveal">Let's Build Something</h2>
         <p class="contact-sub reveal">
           Whether you have a project idea, a collaboration in mind, or just want
