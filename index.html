@@ -28,6 +28,9 @@
         }
         .hero-content {
           grid-template-columns: 1fr;
+          grid-template-areas:
+            "portrait"
+            "copy";
           gap: 2.5rem;
           margin: 0;
         }
@@ -256,13 +259,15 @@
         max-width: 1180px;
         display: grid;
         grid-template-columns: minmax(0, 1fr) 320px;
-        align-items: center;
+        grid-template-areas: "copy portrait";
+        align-items: start;
         gap: clamp(3rem, 8vw, 7rem);
         margin: 0 auto;
       }
       .hero-copy {
         min-width: 0;
         grid-column: 1;
+        grid-area: copy;
       }
       .hero-tag {
         font-family: "DM Mono", monospace;
@@ -749,7 +754,9 @@
       .hero-portrait {
         position: relative;
         grid-column: 2;
+        grid-area: portrait;
         width: 100%;
+        margin-top: 0;
       }
       .hero-portrait::before,
       .hero-portrait::after {
