@@ -19,6 +19,75 @@
         --text: #e8e8f0;
         --muted: #6b6b8a;
         --card: #13131f;
+        nav {
+          padding: 1rem 1.25rem;
+        }
+        #hero {
+          min-height: auto;
+          padding: 7.5rem 1.25rem 5.5rem;
+        }
+        .hero-content {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+          margin: 0;
+        }
+        .hero-portrait {
+          grid-column: 1;
+          width: min(250px, 72vw);
+        }
+        .hero-image {
+          width: 100%;
+          justify-self: start;
+        }
+        .hero-name {
+          font-size: clamp(3.2rem, 18vw, 5.5rem);
+        }
+        .hero-title {
+          font-size: 1rem;
+        }
+        .hero-scroll {
+          display: none;
+        }
+        section {
+          padding: 4.5rem 1.25rem;
+        }
+        .section-title {
+          margin-bottom: 2.5rem;
+        }
+        .skills-container,
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+        .skill-category,
+        .project-card {
+          padding: 1.5rem;
+        }
+        .project-links {
+          flex-direction: column;
+        }
+        .timeline {
+          padding-left: 1.8rem;
+        }
+        .timeline-dot {
+          left: -1.8rem;
+        }
+        .contact-email {
+          font-size: clamp(1.05rem, 5.5vw, 1.5rem);
+          word-break: break-word;
+        }
+        .social-links {
+          flex-wrap: wrap;
+        }
+        footer {
+          padding: 1.5rem 1.25rem;
+        }
+        body {
+          cursor: auto;
+        }
+        .cursor,
+        .cursor-ring {
+          display: none;
+        }
       }
 
       *,
@@ -39,6 +108,11 @@
         font-family: "Newsreader", serif;
         overflow-x: hidden;
         cursor: none;
+      }
+
+      section,
+      footer {
+        isolation: isolate;
       }
 
       /* Custom cursor */
@@ -82,7 +156,8 @@
         top: 0;
         left: 0;
         right: 0;
-        padding: 1.5rem 4rem;
+        height: 76px;
+        padding: 0 4rem;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -115,10 +190,36 @@
       .nav-links a:hover {
         color: var(--accent);
       }
+      .nav-toggle {
+        display: none;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--border);
+        background: rgba(10, 10, 15, 0.8);
+        color: var(--text);
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+      }
+      .nav-toggle span {
+        display: block;
+        width: 18px;
+        height: 1px;
+        background: currentColor;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+      }
+      .nav-toggle.open span:first-child {
+        transform: translateY(3px) rotate(45deg);
+      }
+      .nav-toggle.open span:last-child {
+        transform: translateY(-3px) rotate(-45deg);
+      }
 
       /* Hero */
       #hero {
-        min-height: 120vh;
+        min-height: 100svh;
         display: flex;
         align-items: center;
         padding: 0 4rem;
@@ -151,7 +252,17 @@
       .hero-content {
         position: relative;
         z-index: 1;
-        max-width: 900px;
+        width: 100%;
+        max-width: 1180px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        align-items: center;
+        gap: clamp(3rem, 8vw, 7rem);
+        margin: 0 auto;
+      }
+      .hero-copy {
+        min-width: 0;
+        grid-column: 1;
       }
       .hero-tag {
         font-family: "DM Mono", monospace;
@@ -162,6 +273,17 @@
         margin-bottom: 1.5rem;
         opacity: 0;
         animation: fadeUp 0.8s ease 0.2s forwards;
+      }
+      .hero-tag::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 0.65rem;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 14px rgba(100, 255, 218, 0.8);
+        vertical-align: 1px;
       }
       .hero-name {
         font-family: "Syne", sans-serif;
@@ -592,17 +714,13 @@
       /* HERO IMAGE */
 
       .hero-image {
-        margin-top: 0px;
-        width: 220px;
-        height: 220px;
+        width: 100%;
+        aspect-ratio: 1 / 1.12;
+        height: auto;
+        grid-column: 2;
         object-fit: cover;
-
-        margin-bottom: 2rem;
-
-        border-radius: 20px;
-
+        border-radius: 18px;
         border: 2px solid rgba(100, 255, 218, 0.25);
-
         clip-path: polygon(
           0 0,
           calc(100% - 20px) 0,
@@ -611,13 +729,10 @@
           20px 100%,
           0 calc(100% - 20px)
         );
-
         box-shadow:
           0 0 40px rgba(100, 255, 218, 0.15),
           0 0 90px rgba(100, 255, 218, 0.08);
-
         transition: all 0.4s ease;
-
         opacity: 0;
         animation: fadeUp 0.8s ease 0.1s forwards;
       }
@@ -630,6 +745,30 @@
         box-shadow:
           0 0 60px rgba(100, 255, 218, 0.25),
           0 0 120px rgba(100, 255, 218, 0.12);
+      }
+      .hero-portrait {
+        position: relative;
+        grid-column: 2;
+        width: 100%;
+      }
+      .hero-portrait::before,
+      .hero-portrait::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        border: 1px solid rgba(100, 255, 218, 0.18);
+        pointer-events: none;
+      }
+      .hero-portrait::before {
+        inset: -16px 16px 16px -16px;
+      }
+      .hero-portrait::after {
+        width: 72px;
+        height: 72px;
+        right: -24px;
+        bottom: -24px;
+        border-left: 0;
+        border-top: 0;
       }
       /* Contact */
       #contact {
@@ -727,14 +866,43 @@
         nav {
           padding: 1.2rem 2rem;
         }
+        .nav-toggle {
+          display: flex;
+        }
         .nav-links {
-          gap: 1.5rem;
+          position: absolute;
+          top: calc(100% + 1px);
+          left: 1.25rem;
+          right: 1.25rem;
+          display: grid;
+          gap: 0;
+          padding: 0.5rem;
+          border: 1px solid var(--border);
+          background: rgba(10, 10, 15, 0.96);
+          backdrop-filter: blur(20px);
+          opacity: 0;
+          transform: translateY(-10px);
+          pointer-events: none;
+          transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .nav-links.open {
+          opacity: 1;
+          transform: translateY(0);
+          pointer-events: auto;
+        }
+        .nav-links a {
+          display: block;
+          padding: 0.9rem 1rem;
         }
         section {
           padding: 5rem 2rem;
         }
         #hero {
           padding: 0 2rem;
+        }
+        .hero-content {
+          grid-template-columns: minmax(0, 1fr) 240px;
+          gap: 2.5rem;
         }
         .about-grid {
           grid-template-columns: 1fr;
@@ -755,9 +923,6 @@
       }
 
       @media (max-width: 600px) {
-        .nav-links {
-          display: none;
-        }
         .info-grid {
           grid-template-columns: 1fr;
         }
@@ -799,6 +964,10 @@
 
     <nav>
       <div class="nav-logo">PG</div>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -815,23 +984,25 @@
       <div class="hero-glow"></div>
 
       <div class="hero-content">
-        <!-- IMAGE -->
-        <img src="pramod.png" alt="Pramod Gelal" class="hero-image" />
+        <div class="hero-copy">
+          <div class="hero-tag">Computer Engineer · Available for work</div>
 
-        <div class="hero-tag">// Computer Engineer · Bhaktapur, Nepal</div>
+          <h1 class="hero-name">Pramod<br /><span>Gelal</span></h1>
 
-        <h1 class="hero-name">Pramod<br /><span>Gelal</span></h1>
+          <p class="hero-title">
+            I build practical full-stack applications and scalable backends,
+            combining strong engineering fundamentals with thoughtful design.
+          </p>
 
-        <p class="hero-title">
-          Building systems that solve real problems from secondhand markets to
-          scalable backends. Currently pursuing Bachelor's in Computer
-          Engineering, turning curiosity into code.
-        </p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn-primary">View Projects</a>
 
-        <div class="hero-cta">
-          <a href="#projects" class="btn-primary">View Projects</a>
+            <a href="#contact" class="btn-outline"> Get in Touch </a>
+          </div>
+        </div>
 
-          <a href="#contact" class="btn-outline"> Get in Touch </a>
+        <div class="hero-portrait">
+          <img src="pramod.png" alt="Pramod Gelal" class="hero-image" />
         </div>
       </div>
 
@@ -1207,8 +1378,8 @@
         <h2 class="section-title reveal">Let's Build Something</h2>
         <p class="contact-sub reveal">
           Whether you have a project idea, a collaboration in mind, or just want
-          to connect my inbox is always open. Based in Bhaktapur, open to remote
-          opportunities.
+          to connect, my inbox is always open. Based in Bhaktapur and open to
+          remote opportunities.
         </p>
         <a href="mailto:gelalpramod0@email.com" class="contact-email reveal"
           >gelalpramod0@email.com</a
@@ -1231,7 +1402,7 @@
     </section>
 
     <footer>
-      <p>© 2024 Pramod Gelal Changunarayan-3, Bhaktapur, Nepal</p>
+      <p>© 2026 Pramod Gelal · Changunarayan-3, Bhaktapur, Nepal</p>
     </footer>
 
     <script>
@@ -1267,6 +1438,23 @@
         el.addEventListener("mouseleave", () => {
           cursor.style.transform = "scale(1)";
           ring.style.transform = "scale(1)";
+        });
+      });
+
+      const navToggle = document.querySelector(".nav-toggle");
+      const mobileNavLinks = document.querySelector(".nav-links");
+
+      navToggle.addEventListener("click", () => {
+        const isOpen = mobileNavLinks.classList.toggle("open");
+        navToggle.classList.toggle("open", isOpen);
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      mobileNavLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileNavLinks.classList.remove("open");
+          navToggle.classList.remove("open");
+          navToggle.setAttribute("aria-expanded", "false");
         });
       });
 
